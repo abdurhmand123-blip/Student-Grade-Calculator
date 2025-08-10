@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Student Grade Calculator with Credit & Plus-Minus Letter Grades</title>
+<style>
+  /* نفس التنسيق السابق */
+  * {
+    box-sizing: border-box;
+    transition: all 0.25s ease;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f7fa;
+    padding: 25px 15px;
+    max-width: 650px;
+    margin: 0 auto 40px auto;
+    color: #344050;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  h1 {
+    text-align: center;
+    font-weight: 700;
+    font-size: 2.8rem;
+    margin-bottom: 30px;
+    color: #102a43;
+  }
+  label {
+    display: block;
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+    color: #334e68;
+  }
+  select, input {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1.8px solid #bcccdc;
+    font-size: 1.1rem;
+    outline: none;
+    background-color: #fff;
+    color: #334e68;
+    box-shadow: inset 0 1px 3px #f0f4f8;
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+  select {
+    cursor: pointer;
+  }
+  input::placeholder {
+    color: #9fb3c8;
+  }
+  input:focus, select:focus {
+    border-color: #2cb67d;
+    box-shadow: 0 0 8px rgba(44,182,125,0.4);
+  }
+  #inputsContainer > div {
+    margin-bottom: 12px;
+  }
+  button {
+    background: #2cb67d;
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
+    font-size: 1.3rem;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 12px rgba(44, 182, 125, 0.4);
+    user-select: none;
+    margin-top: 18px;
+    width: 100%;
+    letter-spacing: 0.04em;
+  }
+  button:hover {
+    background: #239860;
+    box-shadow: 0 8px 20px rgba(35, 152, 96, 0.6);
+  }
+  button:active {
+    transform: translateY(2px);
+    box-shadow: 0 4px 10px rgba(35, 152, 96, 0.8);
+  }
+  h2 {
+    margin-top: 45px;
+    font-size: 1.9rem;
+    font-weight: 700;
+    text-align: center;
+    color: #334e68;
+    border-bottom: 3px solid #2cb67d;
+    padding-bottom: 6px;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 25px;
+    max-height: 320px;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 3px 8px rgba(51, 78, 104, 0.12);
+  }
+  li {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 24px;
+    border-bottom: 1px solid #e1e8f0;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #102a43;
+  }
+  li:last-child {
+    border-bottom: none;
+  }
+  .subject-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .subject-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+  .subject-grade {
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .subject-comment {
+    font-weight: 500;
+    font-size: 1rem;
+    color: #627d98;
+    margin: 4px 0 8px 0;
+  }
+  .subject-credit {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #4a90e2;
+  }
+  li button {
+    align-self: flex-start;
+    margin-top: 10px;
+    background: #e55353;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    color: white;
+    box-shadow: 0 3px 12px rgba(229, 83, 83, 0.5);
+    user-select: none;
+    transition: background-color 0.3s ease;
+  }
+  li button:hover {
+    background: #b03838;
+    box-shadow: 0 5px 15px rgba(176, 56, 56, 0.7);
+  }
+  li button:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 10px rgba(176, 56, 56, 0.9);
+  }
+  .result {
+    margin-top: 35px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    padding: 22px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.12);
+    user-select: none;
+    background: #ffffff;
+    color: #344050;
+  }
+  .success {
+    background: #d9f0e6;
+    color: #2a6a4f;
+    box-shadow: 0 0 20px #2cb67d88;
+  }
+  .fail {
+    background: #fce8e6;
+    color: #a62a2a;
+    box-shadow: 0 0 20px #e5535388;
+  }
+  ul::-webkit-scrollbar {
+    width: 8px;
+  }
+  ul::-webkit-scrollbar-track {
+    background: #f0f4f8;
+    border-radius: 10px;
+  }
+  ul::-webkit-scrollbar-thumb {
+    background: #2cb67d;
+    border-radius: 10px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Student Grade Calculator</h1>
+
+<label for="subjectName">Subject Name:</label>
+<input type="text" id="subjectName" placeholder="Enter subject name" aria-required="true" />
+
+<label for="creditHours">Credit:</label>
+<input type="number" id="creditHours" placeholder="Enter credit hours" min="0" step="0.5" aria-required="true" />
+
+<label for="examType">Select Exam Type:</label>
+<select id="examType" aria-label="Exam Type">
+  <option value="2exams">Midterm 1+ Midterm 2 + Final</option>
+  <option value="1exam">1 Midterm + Final</option>
+</select>
+
+<div id="inputsContainer" role="region" aria-live="polite" aria-atomic="true"></div>
+
+<button id="addSubjectBtn" aria-label="Add new subject">Add Subject</button>
+
+<h2>Entered Subjects</h2>
+<ul id="subjectsList" aria-live="polite" aria-relevant="additions removals"></ul>
+
+<button id="calculateGpaBtn" aria-label="Calculate cumulative GPA">Calculate GPA</button>
+
+<div id="result" class="result" style="display:none;" role="status" aria-live="polite"></div>
+
+<script>
+  const examTypeSelect = document.getElementById('examType');
+  const inputsContainer = document.getElementById('inputsContainer');
+  const addSubjectBtn = document.getElementById('addSubjectBtn');
+  const subjectsList = document.getElementById('subjectsList');
+  const calculateGpaBtn = document.getElementById('calculateGpaBtn');
+  const resultDiv = document.getElementById('result');
+  const subjectNameInput = document.getElementById('subjectName');
+  const creditHoursInput = document.getElementById('creditHours');
+
+  let subjects = [];
+
+  function createInput(labelText, id) {
+    const wrapper = document.createElement('div');
+
+    const label = document.createElement('label');
+    label.htmlFor = id;
+    label.textContent = labelText;
+
+    const input = document.createElement('input');
+    input.type = 'number';
+    input.id = id;
+    input.min = 0;
+    input.max = 100;
+    input.placeholder = 'Enter score (0-100)';
+    input.setAttribute('aria-required', 'true');
+
+    wrapper.appendChild(label);
+    wrapper.appendChild(input);
+
+    return wrapper;
+  }
+
+  function renderInputs() {
+    inputsContainer.innerHTML = '';
+    if (examTypeSelect.value === '2exams') {
+      inputsContainer.appendChild(createInput('Midterm 1', 'exam1'));
+      inputsContainer.appendChild(createInput('Midterm  2', 'exam2'));
+      inputsContainer.appendChild(createInput('Final', 'final'));
+    } else {
+      inputsContainer.appendChild(createInput('Midterm 1', 'exam1'));
+      inputsContainer.appendChild(createInput('Final ', 'final'));
+    }
+    clearResult();
+  }
+
+  function gradeLetter(score) {
+    if (score >= 95) return 'AA';
+    if (score >= 90) return 'AA-';
+    if (score >= 85) return 'BA+';
+    if (score >= 80) return 'BA';
+    if (score >= 75) return 'BB+';
+    if (score >= 70) return 'BB';
+    if (score >= 65) return 'BC+';
+    if (score >= 60) return 'BC';
+    if (score >= 55) return 'CC+';
+    if (score >= 50) return 'CC';
+    if (score >= 45) return 'DC+';
+    if (score >= 40) return 'DC';
+    return 'FF';
+  }
+
+  function gradeComment(letter) {
+    switch(letter) {
+      case 'AA': return 'Excellent';
+      case 'AA-': return 'Excellent - Slightly Below Top';
+      case 'BA+': return 'Very Good Plus';
+      case 'BA': return 'Very Good';
+      case 'BB+': return 'Good Plus';
+      case 'BB': return 'Good';
+      case 'BC+': return 'Above Average Plus';
+      case 'BC': return 'Above Average';
+      case 'CC+': return 'Average Plus';
+      case 'CC': return 'Average';
+      case 'DC+': return 'Below Average Plus';
+      case 'DC': return 'Below Average';
+      case 'FF': return 'Fail';
+      default: return '';
+    }
+  }
+
+  function calculateSubjectGrade() {
+    const exam1 = parseFloat(document.getElementById('exam1').value);
+    const finalExam = parseFloat(document.getElementById('final').value);
+    let exam2 = 0;
+
+    if (examTypeSelect.value === '2exams') {
+      exam2 = parseFloat(document.getElementById('exam2').value);
+    }
+
+    if (isNaN(exam1) || isNaN(finalExam) || (examTypeSelect.value === '2exams' && isNaN(exam2))) {
+      return null;
+    }
+    if (exam1 < 0 || exam1 > 100 || finalExam < 0 || finalExam > 100 || (examTypeSelect.value === '2exams' && (exam2 < 0 || exam2 > 100))) {
+      return null;
+    }
+
+    if (examTypeSelect.value === '2exams') {
+      return exam1 * 0.3 + exam2 * 0.3 + finalExam * 0.4;
+    } else {
+      return exam1 * 0.4 + finalExam * 0.6;
+    }
+  }
+
+  function updateSubjectsList() {
+    subjectsList.innerHTML = '';
+    subjects.forEach(({name, score, credit}, index) => {
+      const li = document.createElement('li');
+
+      const headerDiv = document.createElement('div');
+      headerDiv.className = 'subject-header';
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'subject-name';
+      nameSpan.textContent = name;
+
+      const gradeLetterSpan = document.createElement('span');
+      gradeLetterSpan.className = 'subject-grade';
+      const letter = gradeLetter(score);
+      gradeLetterSpan.textContent = `Grade: ${letter}`;
+
+      headerDiv.appendChild(nameSpan);
+      headerDiv.appendChild(gradeLetterSpan);
+
+      const commentP = document.createElement('p');
+      commentP.className = 'subject-comment';
+      commentP.textContent = `Score: ${score.toFixed(2)} - Comment: ${gradeComment(letter)}`;
+
+      const creditP = document.createElement('p');
+      creditP.className = 'subject-credit';
+      creditP.textContent = `Credit Hours: ${credit}`;
+
+      const deleteBtn = document.createElement('button');
+      deleteBtn.textContent = 'Delete';
+      deleteBtn.setAttribute('aria-label', `Delete subject ${name}`);
+      deleteBtn.addEventListener('click', () => {
+        subjects.splice(index, 1);
+        updateSubjectsList();
+        clearResult();
+      });
+
+      li.appendChild(headerDiv);
+      li.appendChild(commentP);
+      li.appendChild(creditP);
+      li.appendChild(deleteBtn);
+
+      subjectsList.appendChild(li);
+    });
+  }
+
+  function clearResult() {
+    resultDiv.style.display = 'none';
+    resultDiv.textContent = '';
+    resultDiv.className = 'result';
+  }
+
+  addSubjectBtn.addEventListener('click', () => {
+    const name = subjectNameInput.value.trim();
+    const credit = parseFloat(creditHoursInput.value);
+
+    if (!name) {
+      alert('Please enter the subject name.');
+      subjectNameInput.focus();
+      return;
+    }
+    if (isNaN(credit) || credit <= 0) {
+      alert('Please enter valid credit hours (greater than 0).');
+      creditHoursInput.focus();
+      return;
+    }
+
+    const total = calculateSubjectGrade();
+    if (total === null) {
+      alert('Please enter all exam scores correctly (0 to 100).');
+      return;
+    }
+
+    subjects.push({name, score: total, credit});
+    updateSubjectsList();
+
+    subjectNameInput.value = '';
+    creditHoursInput.value = '';
+    if (examTypeSelect.value === '2exams') {
+      document.getElementById('exam1').value = '';
+      document.getElementById('exam2').value = '';
+      document.getElementById('final').value = '';
+    } else {
+      document.getElementById('exam1').value = '';
+      document.getElementById('final').value = '';
+    }
+    clearResult();
+  });
+
+  calculateGpaBtn.addEventListener('click', () => {
+    if (subjects.length === 0) {
+      alert('No subjects entered.');
+      return;
+    }
+    const totalWeightedScore = subjects.reduce((sum, subj) => sum + subj.score * subj.credit, 0);
+    const totalCredits = subjects.reduce((sum, subj) => sum + subj.credit, 0);
+    const avg = totalWeightedScore / totalCredits;
+    const letter = gradeLetter(avg);
+
+    resultDiv.textContent = `Cumulative GPA: ${avg.toFixed(2)} - Overall Grade: ${letter}`;
+    resultDiv.style.display = 'block';
+
+    if (avg >= 40) { // FF أقل من 40 هو الرسوب
+      resultDiv.classList.add('success');
+      resultDiv.classList.remove('fail');
+    } else {
+      resultDiv.classList.add('fail');
+      resultDiv.classList.remove('success');
+    }
+  });
+
+  examTypeSelect.addEventListener('change', () => {
+    renderInputs();
+    clearResult();
+  });
+
+  window.onload = renderInputs;
+</script>
+
+</body>
+</html>
